@@ -4,20 +4,22 @@ var largura = 0
 var vidas = 1
 var tempo = 15
 
-var criaMosquitoTempo = 1500
+var criaPokemonTempo = 1500
+
+var pokemons = ["snorlax","pikachu","lapras","charizard","charmander","cinderace","clefable","eevee","farfetchd","gengar","heracross","horsea","lucario","magmar","mewtwo","oddish","pidgeot","psyduck","raichu","tentacruel","vulpix","bulbasaur"]
 
 var nivel = window.location.search
 nivel = nivel.replace('?', '')
 
 if(nivel === 'normal') {
 	//1500
-	criaMosquitoTempo = 1500
+	criaPokemonTempo = 1500
 } else if(nivel === 'medio') {
 	//1000
-	criaMosquitoTempo = 1000
+	criaPokemonTempo = 1000
 } else if (nivel === 'dificil') {
 	//750
-	criaMosquitoTempo = 750
+	criaPokemonTempo = 750
 }
 
 function ajustaTamanhoPalcoJogo() {
@@ -42,9 +44,9 @@ var cronometro = setInterval(function() {
 }, 1000)
 
 function posicaoRandomica() {
-	//remover o mosquito anterior (caso exista)
-	if(document.getElementById('mosquito')) {
-		document.getElementById('mosquito').remove()
+	//remover o pokemon anterior (caso exista)
+	if(document.getElementById('pokemon')) {
+		document.getElementById('pokemon').remove()
 
 		if(vidas > 3) {
 
@@ -65,18 +67,19 @@ function posicaoRandomica() {
 	console.log(posicaoX, posicaoY)
 
 	//criar o elemento html
-	var mosquito = document.createElement('img')
-	mosquito.src = 'imagens/pikachu.png'
-	mosquito.className = tamanhoAleatorio() + ' ' + ladoAleatorio()
-	mosquito.style.left = posicaoX + 'px'
-	mosquito.style.top = posicaoY + 'px'
-	mosquito.style.position = 'absolute'
-	mosquito.id = 'mosquito'
-	mosquito.onclick = function() {
+	var pokemon = document.createElement('img')
+    pokemonAleatorio = pokemons[Math.trunc(Math.random() * pokemons.length)]
+	pokemon.src = 'imagens/' + pokemonAleatorio + '.png'
+	pokemon.className = tamanhoAleatorio() + ' ' + ladoAleatorio()
+	pokemon.style.left = posicaoX + 'px'
+	pokemon.style.top = posicaoY + 'px'
+	pokemon.style.position = 'absolute'
+	pokemon.id = 'pokemon'
+	pokemon.onclick = function() {
 		this.remove()
 	}
 
-	document.body.appendChild(mosquito)
+	document.body.appendChild(pokemon)
 
 }
 
@@ -85,13 +88,13 @@ function tamanhoAleatorio() {
 	
 	switch(classe) {
 		case 0:
-			return 'mosquito1'
+			return 'pokemon1'
 		
 		case 1:
-			return 'mosquito2'
+			return 'pokemon2'
 
 		case 2:
-			return 'mosquito3'
+			return 'pokemon3'
 	}
 }
 
